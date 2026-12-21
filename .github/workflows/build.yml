@@ -20,6 +20,7 @@ jobs:
       - run: mkdir -p www && cp index.html www/
       - run: npm install
       - run: npx cap add android
+      - run: unzip -o icons.zip -d android/app/src/main/res/
       - run: npx cap sync android
       - run: chmod +x gradlew && ./gradlew assembleDebug
         working-directory: android
