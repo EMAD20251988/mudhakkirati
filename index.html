@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>مذكرتي - قائمة المشتريات وصيانة المنزل</title>
+<meta name="claude:search" content="مذكرة عربية بسيطة بأقسام وأماكن وعناصر: أقسام جاهزة للمشتريات والصيانة والنثريات، وداخل كل قسم أماكن مثل السوبرماركت، وفي كل مكان قائمة عناصر يوضع عليها ختم عند الإنجاز. يمكن إضافة وتعديل الأقسام والأماكن ونسخ القوائم. يحفظ في المتصفح.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&display=swap">
+<style>
+:root{
+  --bg:#E9EEEC;--panel:#F3F6F5;--card:#FFFFFF;--ink:#10241E;--mut:#5B6B66;--line:#D6DFDB;
+  --acc:#0B6B4F;--soft:#E6F5EE;--on-acc:#FFFFFF;--danger:#B42318;
+  color-scheme:light;box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#0B1513;--panel:#101D1A;--card:#16262A;--ink:#E6EFEC;--mut:#9DB1AB;--line:#28403B;--acc:#4CC3A0;--soft:#17332C;--on-acc:#0B1513;--danger:#FF8A7A;color-scheme:dark}
+}
+:root[data-theme="dark"]{--bg:#0B1513;--panel:#101D1A;--card:#16262A;--ink:#E6EFEC;--mut:#9DB1AB;--line:#28403B;--acc:#4CC3A0;--soft:#17332C;--on-acc:#0B1513;--danger:#FF8A7A;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.5 "Readex Pro",Tahoma,Arial,sans-serif;-webkit-text-size-adjust:100%}
+.app{max-width:640px;margin:0 auto;padding:14px 12px 90px}
+.shell{background:var(--panel);border-radius:28px;padding:18px 14px 20px}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:6px 4px 16px}
+h1{margin:0;font-size:38px;font-weight:700;line-height:1.2}
+.outl{display:flex;align-items:center;gap:6px;background:var(--card);color:var(--acc);border:1.5px solid var(--line);border-radius:16px;padding:12px 16px;font-weight:600;min-height:48px}
+.tabs{display:flex;gap:8px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:6px;margin-bottom:10px}
+.tlist{flex:1;display:flex;gap:4px;overflow-x:auto;min-width:0}
+.tab{flex:none;background:none;border:0;border-radius:14px;padding:12px 20px;font-weight:600;color:var(--ink)}
+.tab[aria-selected="true"]{background:var(--acc);color:var(--on-acc)}
+.plus{flex:none;width:52px;height:52px;border-radius:14px;border:1.5px solid var(--acc);background:var(--soft);color:var(--acc);display:grid;place-items:center}
+.plus svg{width:26px;height:26px}
+.active{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;color:var(--mut);font-size:15px;margin:0 6px 14px;min-height:40px}
+.active b{color:var(--ink)}
+.acts{display:flex;gap:14px}
+.lnk{background:none;border:0;display:flex;align-items:center;gap:6px;color:var(--mut);font-size:15px;padding:8px 2px}
+.inl{flex:1;min-width:0;font:inherit;font-size:17px;color:var(--ink);background:var(--card);border:2px solid var(--acc);border-radius:12px;padding:8px 12px;min-height:44px}
+.place{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px;margin-bottom:14px}
+.ph{display:flex;align-items:center;gap:8px;padding-bottom:12px;border-bottom:1px solid var(--line);margin-bottom:14px}
+.dot{flex:none;width:12px;height:12px;border-radius:50%;background:var(--acc)}
+.pt{margin:0;font-size:18px;font-weight:700;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:0 1 auto}
+.cnt{color:var(--mut);font-size:14px;flex:none}
+.sp{flex:1}
+.icb{flex:none;background:none;border:0;color:var(--mut);width:44px;height:44px;display:grid;place-items:center;border-radius:12px}
+.icb:hover{color:var(--danger)}
+.add{display:flex;gap:10px;margin-bottom:12px}
+.add input{flex:1;min-width:0;font:inherit;font-size:17px;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:12px 16px;min-height:54px}
+.add button{background:var(--acc);color:var(--on-acc);border:0;border-radius:16px;padding:0 22px;font-weight:700;min-height:54px}
+ul{list-style:none;margin:0;padding:0}
+.row{position:relative;display:flex;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:14px;margin-bottom:8px}
+.main{flex:1;min-width:0;display:flex;align-items:center;gap:12px;background:none;border:0;text-align:start;padding:12px 14px;min-height:56px}
+.box{flex:none;width:26px;height:26px;border:2px solid var(--acc);border-radius:8px;display:grid;place-items:center;color:var(--on-acc);font-size:16px;line-height:1}
+.done .box{background:var(--acc)}
+.done .tx{text-decoration:line-through;color:var(--mut)}
+.tx{overflow-wrap:anywhere}
+.ic{flex:none;background:none;border:0;color:var(--mut);width:44px;height:56px;display:grid;place-items:center}
+.ic:hover{color:var(--danger)}
+.stamp{position:absolute;inset-inline-end:52px;top:50%;transform:translateY(-50%) rotate(-8deg);border:3px double var(--acc);color:var(--acc);background:color-mix(in srgb,var(--card) 78%,transparent);border-radius:8px;padding:0 10px;font-weight:700;font-size:15px;white-space:nowrap;pointer-events:none}
+.stamp.pop{animation:stampIn .28s ease-out}
+@keyframes stampIn{from{transform:translateY(-50%) rotate(-8deg) scale(1.7);opacity:0}to{transform:translateY(-50%) rotate(-8deg) scale(1);opacity:1}}
+.empty{text-align:center;color:var(--mut);font-size:15px;padding:22px 8px}
+.foot{display:flex;gap:10px;border-top:1px solid var(--line);padding-top:14px;margin-top:8px}
+.foot button{flex:1;display:flex;justify-content:center;align-items:center;gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:16px;font-weight:500;min-height:52px}
+.newplace{width:100%;display:flex;justify-content:center;align-items:center;gap:8px;background:none;border:2px dashed var(--acc);color:var(--acc);border-radius:22px;font-weight:700;min-height:64px}
+#toast{position:fixed;inset-inline:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));max-width:400px;margin:0 auto;background:var(--ink);color:var(--bg);border-radius:12px;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:16px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:5}
+#toast.on{opacity:1;pointer-events:auto}
+#toast button{background:none;border:0;font-weight:600;text-decoration:underline}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="app"><div class="shell">
+  <div class="head">
+    <h1>مذكرتي</h1>
+    <button class="outl" data-a="addPlace" id="topAdd"></button>
+  </div>
+  <div class="tabs">
+    <div class="tlist" id="tlist" role="tablist"></div>
+    <button class="plus" data-a="addSec" id="plusBtn" aria-label="قسم جديد"></button>
+  </div>
+  <div class="active" id="active"></div>
+  <div id="places"></div>
+  <button class="newplace" data-a="addPlace" id="botAdd"></button>
+</div></div>
+<div id="toast" role="status" aria-live="polite"><span id="msg"></span><button type="button" id="undo" hidden>تراجع</button></div>
+<script>
+const KEY='mudhakkirati-v2',OLD='mudhakkirati-simple-v1';
+const STAMP={shop:'تم الشراء',fix:'تم الإصلاح',misc:'تم الإنجاز'};
+const PH={shop:'أضف عنصراً، مثلاً: زيت',fix:'أضف عملاً، مثلاً: تسريب المغسلة',misc:'أضف عنصراً'};
+const svg=p=>`<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+const I={pen:svg('<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/>'),trash:svg('<path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14M10 11v5M14 11v5"/>'),copy:svg('<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 012-2h9"/>'),plus:svg('<path d="M12 5v14M5 12h14"/>'),x:svg('<path d="M6 6l12 12M18 6L6 18"/>')};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Math.random().toString(36).slice(2,9)+Date.now().toString(36).slice(-3);
+const P=n=>({id:uid(),name:n,items:[]});
+let S,editing=null,popId=null,focusP=null,snap=null,tt=null;
+
+function defaults(){
+  const sh={id:uid(),name:'المشتريات',kind:'shop',places:[P('مكان 1: المول / السوبرماركت'),P('مكان 2')]};
+  const fx={id:uid(),name:'صيانة',kind:'fix',places:[P('البيت')]};
+  const ms={id:uid(),name:'نثريات',kind:'misc',places:[P('مكان 1')]};
+  return {active:sh.id,sections:[sh,fx,ms]};
+}
+function load(){
+  try{const r=localStorage.getItem(KEY);if(r){S=JSON.parse(r);if(S&&S.sections&&S.sections.length)return}}catch(e){}
+  S=defaults();
+  try{
+    const o=JSON.parse(localStorage.getItem(OLD)||'null');
+    if(o){
+      const cv=a=>(a||[]).map(i=>({id:i.id||uid(),text:i.text,done:!!i.done}));
+      S.sections[0].places[0].items=cv(o.shop);
+      S.sections[1].places[0].items=cv(o.fix);
+    }
+  }catch(e){}
+}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+const cur=()=>S.sections.find(s=>s.id===S.active)||S.sections[0];
+function find(pid){for(const s of S.sections){const p=s.places.find(x=>x.id===pid);if(p)return {s,p}}return {}}
+function toast(m,u){$('msg').textContent=m;$('undo').hidden=!u;$('toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('toast').classList.remove('on'),u?6000:2200)}
+function change(fn,msg){snap=JSON.stringify(S);fn();save();render();if(msg)toast(msg,true)}
+
+const row=(it,p,k)=>`<li class="row ${it.done?'done':''}"><button class="main" data-a="tog" data-pid="${p.id}" data-id="${it.id}" aria-pressed="${it.done}"><span class="box">${it.done?'✓':''}</span><span class="tx">${esc(it.text)}</span></button>${it.done?`<span class="stamp ${it.id===popId?'pop':''}">${STAMP[k]}</span>`:''}<button class="ic" data-a="delItem" data-pid="${p.id}" data-id="${it.id}" aria-label="حذف ${esc(it.text)}">${I.x}</button></li>`;
+
+function placeHTML(p,s){
+  const done=p.items.filter(i=>i.done).length;
+  const items=p.items.slice().sort((a,b)=>a.done-b.done);
+  const ed=editing&&editing.t==='p'&&editing.id===p.id;
+  return `<article class="place">
+    <div class="ph"><span class="dot"></span>
+      ${ed?`<input class="inl" id="edit" maxlength="40" value="${esc(p.name)}" aria-label="اسم المكان">`:`<h2 class="pt">${esc(p.name)}</h2><span class="cnt" dir="ltr">(${done}/${p.items.length})</span><span class="sp"></span>`}
+      <button class="icb" data-a="renPlace" data-pid="${p.id}" aria-label="تعديل اسم المكان">${I.pen}</button>
+      <button class="icb" data-a="delPlace" data-pid="${p.id}" aria-label="حذف المكان">${I.x}</button>
+    </div>
+    <form class="add" data-pid="${p.id}" autocomplete="off"><input maxlength="120" placeholder="${PH[s.kind]}" aria-label="إضافة عنصر"><button type="submit">إضافة</button></form>
+    <ul>${items.length?items.map(i=>row(i,p,s.kind)).join(''):'<li class="empty">لا توجد عناصر بعد، أضف أول عنصر في الأعلى</li>'}</ul>
+    <div class="foot"><button type="button" data-a="copy" data-pid="${p.id}">${I.copy} نسخ القائمة</button><button type="button" data-a="clr" data-pid="${p.id}">${I.trash} حذف المنجز</button></div>
+  </article>`;
+}
+
+function render(){
+  const s=cur();S.active=s.id;
+  $('tlist').innerHTML=S.sections.map(x=>`<button class="tab" role="tab" data-a="sec" data-id="${x.id}" aria-selected="${x.id===s.id}">${esc(x.name)}</button>`).join('');
+  $('active').innerHTML=(editing&&editing.t==='s')
+    ?`<input class="inl" id="edit" maxlength="30" value="${esc(s.name)}" aria-label="اسم القسم"><button class="lnk" data-a="save">حفظ</button>`
+    :`<span>القسم النشط: <b>${esc(s.name)}</b></span><span class="acts"><button class="lnk" data-a="renSec">${I.pen} تعديل الاسم</button><button class="lnk" data-a="delSec">${I.trash} حذف القسم</button></span>`;
+  $('places').innerHTML=s.places.length?s.places.map(p=>placeHTML(p,s)).join(''):'<div class="empty">لا توجد أماكن في هذا القسم. اضغط "مكان جديد".</div>';
+  const e=$('edit');
+  if(e){e.focus();e.select()}
+  else if(focusP){const f=document.querySelector(`form[data-pid="${focusP}"] input`);if(f)f.focus();focusP=null}
+}
+
+function commit(){
+  if(!editing)return;
+  const e=$('edit'),v=e?e.value.trim():'',ed=editing;editing=null;
+  if(v){
+    if(ed.t==='s')cur().name=v;
+    else{const {p}=find(ed.id);if(p)p.name=v}
+    save();
+  }
+  render();
+}
+
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-a]');if(!b)return;
+  const a=b.dataset.a,id=b.dataset.id,pid=b.dataset.pid,s=cur();
+  if(a==='save'){commit();return}
+  if(editing&&a!=='save'){commit()}
+  if(a==='sec'){S.active=id}
+  else if(a==='addSec'){const n={id:uid(),name:'قسم جديد',kind:'misc',places:[P('مكان 1')]};S.sections.push(n);S.active=n.id;editing={t:'s'}}
+  else if(a==='renSec'){editing={t:'s'}}
+  else if(a==='delSec'){
+    if(S.sections.length<2){toast('لا يمكن حذف القسم الأخير');return}
+    change(()=>{S.sections=S.sections.filter(x=>x.id!==s.id);S.active=S.sections[0].id},'تم حذف القسم');return;
+  }
+  else if(a==='addPlace'){const p=P('مكان '+(s.places.length+1));s.places.push(p);focusP=p.id}
+  else if(a==='renPlace'){editing={t:'p',id:pid}}
+  else if(a==='delPlace'){change(()=>{s.places=s.places.filter(x=>x.id!==pid)},'تم حذف المكان');return}
+  else if(a==='tog'){const {p}=find(pid),it=p&&p.items.find(x=>x.id===id);if(it){it.done=!it.done;popId=it.done?id:null}}
+  else if(a==='delItem'){change(()=>{const {p}=find(pid);p.items=p.items.filter(x=>x.id!==id)},'تم الحذف');return}
+  else if(a==='clr'){
+    const {p}=find(pid);
+    if(!p.items.some(i=>i.done)){toast('لا يوجد شيء منجز لحذفه');return}
+    change(()=>{p.items=p.items.filter(i=>!i.done)},'تم حذف المنجز');return;
+  }
+  else if(a==='copy'){
+    const {p}=find(pid),g=p.items.filter(i=>!i.done);
+    if(!g.length){toast('لا يوجد ما يُنسخ');return}
+    const t=s.name+' - '+p.name+'\n\n'+g.map(i=>'☐ '+i.text).join('\n');
+    const ok=()=>toast('تم نسخ القائمة');
+    const fb=()=>{const x=document.createElement('textarea');x.value=t;x.style.cssText='position:fixed;opacity:0';document.body.appendChild(x);x.select();let r=false;try{r=document.execCommand('copy')}catch(_){}x.remove();r?ok():toast('تعذّر النسخ')};
+    try{navigator.clipboard.writeText(t).then(ok,fb)}catch(_){fb()}
+    return;
+  }
+  save();render();popId=null;
+});
+document.addEventListener('submit',e=>{
+  const f=e.target.closest('form[data-pid]');if(!f)return;
+  e.preventDefault();
+  const v=f.querySelector('input').value.trim();if(!v)return;
+  const {p}=find(f.dataset.pid);
+  p.items.push({id:uid(),text:v,done:false});
+  focusP=p.id;save();render();
+});
+document.addEventListener('keydown',e=>{
+  if(e.target.id!=='edit')return;
+  if(e.key==='Enter'){e.preventDefault();commit()}
+  else if(e.key==='Escape'){editing=null;render()}
+});
+document.addEventListener('focusout',e=>{if(e.target.id==='edit')commit()});
+$('undo').addEventListener('click',()=>{if(!snap)return;S=JSON.parse(snap);snap=null;$('toast').classList.remove('on');save();render()});
+
+$('topAdd').innerHTML=I.plus+' إضافة مكان';
+$('botAdd').innerHTML=I.plus+' مكان جديد';
+$('plusBtn').innerHTML=I.plus;
+load();render();
+</script>
+</body>
+</html>
